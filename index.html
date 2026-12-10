@@ -587,77 +587,39 @@
         <div class="galeria" id="galeria"></div>
 
 <script>
-    const fotos = [
-        "WhatsApp Image 2026-10-09 at 16.20.17 (1).jpeg",
-        "WhatsApp Image 2026-10-09 at 16.20.17.jpeg",
-        "WhatsApp Image 2026-10-09 at 16.20.18 (1).jpeg",
-        "WhatsApp Image 2026-10-09 at 16.20.18 (2).jpeg",
-        "WhatsApp Image 2026-10-09 at 16.20.18 (3).jpeg",
-        "WhatsApp Image 2026-10-09 at 16.20.18.jpeg",
-        "WhatsApp Image 2026-10-09 at 16.20.19 (1).jpeg",
-        "WhatsApp Image 2026-10-09 at 16.20.19 (2).jpeg",
-        "WhatsApp Image 2026-10-09 at 16.20.19 (3).jpeg",
-        "WhatsApp Image 2026-10-09 at 16.20.19 (4).jpeg",
-        "WhatsApp Image 2026-10-09 at 16.20.19.jpeg",
-        "WhatsApp Image 2026-10-09 at 16.20.20 (1).jpeg",
-        "WhatsApp Image 2026-10-09 at 16.20.20 (2).jpeg",
-        "WhatsApp Image 2026-10-09 at 16.20.20.jpeg",
-        "WhatsApp Image 2026-10-09 at 16.20.49 (1).jpeg",
-        "WhatsApp Image 2026-10-09 at 16.20.49 (2).jpeg",
-        "WhatsApp Image 2026-10-09 at 16.20.49 (3).jpeg",
-        "WhatsApp Image 2026-10-09 at 16.20.49 (4).jpeg",
-        "WhatsApp Image 2026-10-09 at 16.20.49.jpeg",
-        "WhatsApp Image 2026-10-09 at 16.20.50 (1).jpeg",
-        "WhatsApp Image 2026-10-09 at 16.20.50 (2).jpeg",
-        "WhatsApp Image 2026-10-09 at 16.20.50.jpeg",
-        "imagem01.jpeg",
-        "imagem02.jpeg",
-        "imagem03.jpeg",
-        "imagem04.jpeg",
-        "imagem05.jpeg",
-        "imagem06.jpeg",
-        "imagem07.jpeg",
-        "imagem08.jpeg",
-        "imagem09.jpeg",
-        "imagem10.jpeg",
-        "imagem11.jpeg",
-        "imagem12.jpeg",
-        "imagem13.jpeg",
-        "imagem14.jpeg",
-        "imagem15.jpeg",
-        "imagem16.jpeg",
-        "imagem17.jpeg",
-        "imagem18.jpeg",
-        "imagem19.jpeg",
-        "imagem20.jpeg",
-        "imagem21.jpeg",
-        "imagem22.jpeg",
-        "imagem23.jpeg",
-        "imagem24.jpeg",
-        "imagem25.jpeg",
-        "imagem26.jpeg",
-        "imagem27.jpeg",
-        "imagem28.jpeg",
-        "imagem29.jpeg",
-        "imagem30.jpeg",
-        "imagem31.jpeg",
-        "imagem32.jpeg",
-        "imagem33.jpeg",
-        "imagem34.jpeg",
-        "imagem35.jpeg",
-        "imagem36.jpeg",
-        "imagem37.jpeg",
-        "imagem38.jpeg"
-    ];
+const fotos = [
+    "WhatsApp Image 2026-12-10 at 07.44.37.jpeg",
+    "WhatsApp Image 2026-12-10 at 07.44.38.jpeg",
+    "WhatsApp Image 2026-12-10 at 07.44.39 (1).jpeg",
+    "WhatsApp Image 2026-12-10 at 07.44.39.jpeg",
+    "WhatsApp Image 2026-12-10 at 07.44.40.jpeg",
+    "WhatsApp Image 2026-12-10 at 07.44.41 (1).jpeg",
+    "WhatsApp Image 2026-12-10 at 07.44.41.jpeg",
+    "WhatsApp Image 2026-12-10 at 07.44.42.jpeg",
+    "WhatsApp Image 2026-12-10 at 07.44.43 (1).jpeg",
+    "WhatsApp Image 2026-12-10 at 07.44.43 (2).jpeg",
+    "WhatsApp Image 2026-12-10 at 07.44.43 (3).jpeg",
+    "WhatsApp Image 2026-12-10 at 07.44.43.jpeg",
+    "WhatsApp Image 2026-12-10 at 07.44.44 (1).jpeg",
+    "WhatsApp Image 2026-12-10 at 07.44.44 (2).jpeg",
+    "WhatsApp Image 2026-12-10 at 07.44.44 (3).jpeg",
+    "WhatsApp Image 2026-12-10 at 07.44.44 (4).jpeg",
+    "WhatsApp Image 2026-12-10 at 07.44.44.jpeg",
+    "WhatsApp Image 2026-12-10 at 07.44.45 (1).jpeg",
+    "WhatsApp Image 2026-12-10 at 07.44.45 (2).jpeg",
+    "WhatsApp Image 2026-12-10 at 07.44.45 (3).jpeg",
+    "WhatsApp Image 2026-12-10 at 07.44.45.jpeg",
+    "WhatsApp Image 2026-12-10 at 07.44.46 (1).jpeg"
+];
 
-    const galeria = document.getElementById("galeria");
+const galeria = document.getElementById("galeria");
 
-    fotos.forEach(nome => {
-        const imagem = document.createElement("img");
-        imagem.src = "imagens/" + encodeURIComponent(nome);
-        imagem.alt = "Registro da Gincana Interdisciplinar";
-        galeria.appendChild(imagem);
-    });
+fotos.forEach(nome => {
+    const imagem = document.createElement("img");
+    imagem.src = "imagens/" + encodeURIComponent(nome);
+    imagem.alt = "Registro da Gincana Interdisciplinar";
+    galeria.appendChild(imagem);
+});
 </script>
 
 
