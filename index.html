@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title> Gincana Interdisciplinar | SE LIGA! | 2026</title>
+    <title>Gincana Interdisciplinar | SE LIGA! | 2026</title>
 
     <style>
         /* CONFIGURAÇÕES GERAIS */
@@ -200,7 +200,7 @@
             font-size: 19px;
         }
 
-        /* GALERIA */
+        /* GALERIA DE FOTOS */
         .galeria {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -214,10 +214,108 @@
             object-fit: cover;
             border-radius: 12px;
             transition: 0.3s;
+            cursor: pointer;
         }
 
         .galeria img:hover {
             transform: scale(1.03);
+            filter: brightness(0.88);
+        }
+
+        /* VISUALIZADOR DE FOTOS */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            align-items: center;
+            justify-content: center;
+            padding: 60px 70px;
+        }
+
+        .lightbox.ativo {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 82vh;
+            object-fit: contain;
+            border-radius: 8px;
+            animation: aparecer 0.25s ease;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* BOTÃO FECHAR */
+        .fechar {
+            position: absolute;
+            top: 15px;
+            right: 30px;
+            color: white;
+            font-size: 45px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 10001;
+        }
+
+        .fechar:hover {
+            color: #ffcc33;
+        }
+
+        /* SETAS */
+        .anterior,
+        .proxima {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: none;
+            font-size: 38px;
+            padding: 12px 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+            z-index: 10001;
+        }
+
+        .anterior {
+            left: 20px;
+        }
+
+        .proxima {
+            right: 20px;
+        }
+
+        .anterior:hover,
+        .proxima:hover {
+            background: #4931a8;
+        }
+
+        /* CONTADOR DE FOTOS */
+        .contador {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 16px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 6px 18px;
+            border-radius: 20px;
         }
 
         /* VÍDEOS */
@@ -323,9 +421,38 @@
             .videos {
                 grid-template-columns: 1fr;
             }
+
+            .lightbox {
+                padding: 55px 10px;
+            }
+
+            .lightbox img {
+                max-width: 95%;
+                max-height: 75vh;
+            }
+
+            .anterior,
+            .proxima {
+                font-size: 25px;
+                padding: 8px 14px;
+            }
+
+            .anterior {
+                left: 5px;
+            }
+
+            .proxima {
+                right: 5px;
+            }
+
+            .fechar {
+                right: 15px;
+                top: 5px;
+            }
         }
 
         @media (max-width: 430px) {
+
             .galeria {
                 grid-template-columns: 1fr;
             }
@@ -349,7 +476,7 @@
 
         <div class="selo">EDIÇÃO 2026</div>
 
-        <h1> Gincana Interdisciplinar SE LIGA!!!</h1>
+        <h1>Gincana Interdisciplinar SE LIGA!!!</h1>
 
         <h2>Colégio Estadual José Luiz Gori</h2>
 
@@ -582,45 +709,28 @@
         <p>
             Cada fotografia guarda um momento especial!
             Confira alguns registros da nossa gincana.
+            Clique em qualquer foto para ampliar e navegar pela galeria.
         </p>
 
         <div class="galeria" id="galeria"></div>
 
-<script>
-const fotos = [
-    "WhatsApp Image 2026-12-10 at 07.44.37.jpeg",
-    "WhatsApp Image 2026-12-10 at 07.44.38.jpeg",
-    "WhatsApp Image 2026-12-10 at 07.44.39 (1).jpeg",
-    "WhatsApp Image 2026-12-10 at 07.44.39.jpeg",
-    "WhatsApp Image 2026-12-10 at 07.44.40.jpeg",
-    "WhatsApp Image 2026-12-10 at 07.44.41 (1).jpeg",
-    "WhatsApp Image 2026-12-10 at 07.44.41.jpeg",
-    "WhatsApp Image 2026-12-10 at 07.44.42.jpeg",
-    "WhatsApp Image 2026-12-10 at 07.44.43 (1).jpeg",
-    "WhatsApp Image 2026-12-10 at 07.44.43 (2).jpeg",
-    "WhatsApp Image 2026-12-10 at 07.44.43 (3).jpeg",
-    "WhatsApp Image 2026-12-10 at 07.44.43.jpeg",
-    "WhatsApp Image 2026-12-10 at 07.44.44 (1).jpeg",
-    "WhatsApp Image 2026-12-10 at 07.44.44 (2).jpeg",
-    "WhatsApp Image 2026-12-10 at 07.44.44 (3).jpeg",
-    "WhatsApp Image 2026-12-10 at 07.44.44 (4).jpeg",
-    "WhatsApp Image 2026-12-10 at 07.44.44.jpeg",
-    "WhatsApp Image 2026-12-10 at 07.44.45 (1).jpeg",
-    "WhatsApp Image 2026-12-10 at 07.44.45 (2).jpeg",
-    "WhatsApp Image 2026-12-10 at 07.44.45 (3).jpeg",
-    "WhatsApp Image 2026-12-10 at 07.44.45.jpeg",
-    "WhatsApp Image 2026-12-10 at 07.44.46 (1).jpeg"
-];
+    </section>
 
-const galeria = document.getElementById("galeria");
 
-fotos.forEach(nome => {
-    const imagem = document.createElement("img");
-    imagem.src = "imagens/" + encodeURIComponent(nome);
-    imagem.alt = "Registro da Gincana Interdisciplinar";
-    galeria.appendChild(imagem);
-});
-</script>
+    <!-- VISUALIZADOR DE FOTOS -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+
+        <button class="fechar" id="fechar" aria-label="Fechar">&times;</button>
+
+        <button class="anterior" id="anterior" aria-label="Foto anterior">&#10094;</button>
+
+        <img id="fotoAmpliada" src="" alt="Fotografia ampliada da gincana">
+
+        <button class="proxima" id="proxima" aria-label="Próxima foto">&#10095;</button>
+
+        <div class="contador" id="contador">1 de 22</div>
+
+    </div>
 
 
     <!-- VÍDEOS -->
@@ -701,13 +811,173 @@ fotos.forEach(nome => {
     <!-- RODAPÉ -->
     <footer>
 
-        <p><strong> Gincana Interdisciplinar – 2026</strong></p>
+        <p><strong>Gincana Interdisciplinar – 2026</strong></p>
 
         <p>Colégio Estadual José Luiz Gori</p>
 
         <p>Conhecimento, diversão, união e solidariedade!</p>
 
     </footer>
+
+
+    <!-- JAVASCRIPT DA GALERIA -->
+    <script>
+
+        // LISTA DE FOTOGRAFIAS
+        const fotos = [
+            "WhatsApp Image 2026-12-10 at 07.44.37.jpeg",
+            "WhatsApp Image 2026-12-10 at 07.44.38.jpeg",
+            "WhatsApp Image 2026-12-10 at 07.44.39 (1).jpeg",
+            "WhatsApp Image 2026-12-10 at 07.44.39.jpeg",
+            "WhatsApp Image 2026-12-10 at 07.44.40.jpeg",
+            "WhatsApp Image 2026-12-10 at 07.44.41 (1).jpeg",
+            "WhatsApp Image 2026-12-10 at 07.44.41.jpeg",
+            "WhatsApp Image 2026-12-10 at 07.44.42.jpeg",
+            "WhatsApp Image 2026-12-10 at 07.44.43 (1).jpeg",
+            "WhatsApp Image 2026-12-10 at 07.44.43 (2).jpeg",
+            "WhatsApp Image 2026-12-10 at 07.44.43 (3).jpeg",
+            "WhatsApp Image 2026-12-10 at 07.44.43.jpeg",
+            "WhatsApp Image 2026-12-10 at 07.44.44 (1).jpeg",
+            "WhatsApp Image 2026-12-10 at 07.44.44 (2).jpeg",
+            "WhatsApp Image 2026-12-10 at 07.44.44 (3).jpeg",
+            "WhatsApp Image 2026-12-10 at 07.44.44 (4).jpeg",
+            "WhatsApp Image 2026-12-10 at 07.44.44.jpeg",
+            "WhatsApp Image 2026-12-10 at 07.44.45 (1).jpeg",
+            "WhatsApp Image 2026-12-10 at 07.44.45 (2).jpeg",
+            "WhatsApp Image 2026-12-10 at 07.44.45 (3).jpeg",
+            "WhatsApp Image 2026-12-10 at 07.44.45.jpeg",
+            "WhatsApp Image 2026-12-10 at 07.44.46 (1).jpeg"
+        ];
+
+        // ELEMENTOS DA PÁGINA
+        const galeria = document.getElementById("galeria");
+        const lightbox = document.getElementById("lightbox");
+        const fotoAmpliada = document.getElementById("fotoAmpliada");
+        const contador = document.getElementById("contador");
+
+        const botaoFechar = document.getElementById("fechar");
+        const botaoAnterior = document.getElementById("anterior");
+        const botaoProxima = document.getElementById("proxima");
+
+        // FOTO ATUAL
+        let indiceAtual = 0;
+
+        // CRIAR GALERIA AUTOMATICAMENTE
+        fotos.forEach((nome, indice) => {
+
+            const imagem = document.createElement("img");
+
+            imagem.src = "imagens/" + nome;
+            imagem.alt = "Registro da Gincana Interdisciplinar";
+
+            // ABRIR FOTO AO CLICAR
+            imagem.addEventListener("click", () => {
+                abrirFoto(indice);
+            });
+
+            galeria.appendChild(imagem);
+
+        });
+
+        // ABRIR VISUALIZADOR
+        function abrirFoto(indice) {
+
+            indiceAtual = indice;
+
+            atualizarFoto();
+
+            lightbox.classList.add("ativo");
+            lightbox.setAttribute("aria-hidden", "false");
+
+            document.body.style.overflow = "hidden";
+        }
+
+        // ATUALIZAR FOTO E CONTADOR
+        function atualizarFoto() {
+
+            fotoAmpliada.src = "imagens/" + fotos[indiceAtual];
+
+            contador.textContent =
+                (indiceAtual + 1) + " de " + fotos.length;
+
+        }
+
+        // PRÓXIMA FOTO
+        function proximaFoto() {
+
+            indiceAtual++;
+
+            if (indiceAtual >= fotos.length) {
+                indiceAtual = 0;
+            }
+
+            atualizarFoto();
+
+        }
+
+        // FOTO ANTERIOR
+        function fotoAnterior() {
+
+            indiceAtual--;
+
+            if (indiceAtual < 0) {
+                indiceAtual = fotos.length - 1;
+            }
+
+            atualizarFoto();
+
+        }
+
+        // FECHAR VISUALIZADOR
+        function fecharFoto() {
+
+            lightbox.classList.remove("ativo");
+            lightbox.setAttribute("aria-hidden", "true");
+
+            fotoAmpliada.src = "";
+
+            document.body.style.overflow = "";
+
+        }
+
+        // EVENTOS DOS BOTÕES
+        botaoProxima.addEventListener("click", proximaFoto);
+
+        botaoAnterior.addEventListener("click", fotoAnterior);
+
+        botaoFechar.addEventListener("click", fecharFoto);
+
+        // FECHAR AO CLICAR FORA DA FOTOGRAFIA
+        lightbox.addEventListener("click", (evento) => {
+
+            if (evento.target === lightbox) {
+                fecharFoto();
+            }
+
+        });
+
+        // NAVEGAÇÃO PELO TECLADO
+        document.addEventListener("keydown", (evento) => {
+
+            if (!lightbox.classList.contains("ativo")) {
+                return;
+            }
+
+            if (evento.key === "ArrowRight") {
+                proximaFoto();
+            }
+
+            if (evento.key === "ArrowLeft") {
+                fotoAnterior();
+            }
+
+            if (evento.key === "Escape") {
+                fecharFoto();
+            }
+
+        });
+
+    </script>
 
 </body>
 </html>
